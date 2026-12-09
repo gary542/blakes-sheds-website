@@ -88,7 +88,7 @@
 
   /* gentle reveal on scroll */
   if ("IntersectionObserver" in window && window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
-    var els = document.querySelectorAll(".cat-card, .pillar, .svc, .fb-grid li");
+    var els = document.querySelectorAll(".cat-card, .pillar, .svc, .show-item");
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
     }, { rootMargin: "0px 0px -8% 0px" });

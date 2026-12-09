@@ -40,8 +40,16 @@ DISCLAIMER_NOTE = "Any orders will be dispatched without a painted or varnished 
 
 SIGN = "wp-17280515261226748160811131144188.jpg"   # 'Blakes Sheds and Fencing' sign
 LOGO = "wp-17280515262152843670787231429092.jpg"   # log-cabin logo
-FB_BADGE = "wp-17290728918388338695361520620161.jpg"
 HERO = "wp-17267418495306533152314117442178.jpg"
+# Social-media images removed at Gary's request (9 Dec 2026): the "Like us on Facebook" badge and four
+# screenshots of Facebook posts from the old home page. Kept out of the build, the output and the repo.
+SOCIAL_IMAGES = [
+    "wp-17290728918388338695361520620161.jpg",
+    "wp-17289043379336750595372467541608.jpg",
+    "wp-1729074681484351853812567046133.jpg",
+    "wp-17290746815326004912477789303403.jpg",
+    "wp-17290746816404571192699521059204.jpg",
+]
 
 # Product categories: (old WP page key, new slug, name, short name, intro sentence)
 CATS = [
@@ -88,21 +96,31 @@ def assign(orig, base):
 
 assign(LOGO, "blakes-sheds-logo")
 assign(SIGN, "blakes-sheds-and-fencing-sign")
-assign(FB_BADGE, "like-us-on-facebook")
 home_imgs = [it["file"] for it in OLD["home"]]
+# home page photos, by file name (positions in the old list change when images are removed)
+HOME_ABOUT_1 = "wp-17210322010626255670981885085617.jpg"
+HOME_ABOUT_2 = "wp-17210322021525293263606628648457.jpg"
+HOME_INTERIOR = "wp-17210322019094719061438649059031.jpg"
 # home page: two about-us photos, four Facebook posts, garden-room interior
-assign(home_imgs[1], "summer-house-garden-room")
-assign(home_imgs[2], "about-us-garden-building")
-for f in home_imgs[4:8]:
-    assign(f, "blakes-sheds-facebook-post-")
-assign(home_imgs[8], "garden-room-interior")
+assign(HOME_ABOUT_1, "summer-house-garden-room")
+assign(HOME_ABOUT_2, "about-us-garden-building")
+assign(HOME_INTERIOR, "garden-room-interior")
 GALLERY = {}
 for old, slug, *_ in CATS:
-    files = [it["file"] for it in OLD[old] if it["file"] not in (SIGN, LOGO)]
+    files = [it["file"] for it in OLD[old] if it["file"] not in (SIGN, LOGO) and it["file"] not in SOCIAL_IMAGES]
     GALLERY[slug] = files
     for f in files:
         assign(f, slug + "-")
 for f in SERVICE_IMG.values():
+    assert f in NAME, f
+
+SHOWCASE = [
+    "wp-17268279737601275769777509157660.jpg",  # summer house with glazed double doors
+    "wp-17267418503907543353737975788494.jpg",  # pigeon loft
+    "wp-17260453082939127814044054641739.jpg",  # playhouse
+    "wp-17260450996373273065659401515803.jpg",  # fencing
+]
+for f in SHOWCASE:
     assert f in NAME, f
 
 WIDTHS = [480, 720, 960, 1600]
@@ -128,6 +146,14 @@ def process_images():
             r = im if fw == W else im.resize((fw, round(H * fw / W)), Image.LANCZOS)
             r.save(p, "JPEG", quality=82, optimize=True, progressive=True)
         INFO[base] = {"w": W, "h": H, "widths": widths, "jw": fw, "jh": round(H * fw / W)}
+    # remove generated copies of photos that are no longer used (e.g. removed social-media images)
+    keep = set(NAME.values())
+    for fn in os.listdir(out):
+        stem = os.path.splitext(fn)[0]
+        stem = re.sub(r"-\d+$", "", stem) if stem not in keep else stem
+        if fn != "og" and stem not in keep:
+            os.remove(os.path.join(out, fn))
+            print("removed stale image", fn)
 
 def alt_of(orig):
     return ALT.get(orig, "")
@@ -198,7 +224,10 @@ def header(current):
         <li><a href="/services/"{cur("/services/")}>Services</a></li>
         <li><a href="/contact-us/"{cur("/contact-us/")}>Contact us</a></li>
       </ul>
-      <a class="btn btn-gold btn-sm nav-call" href="tel:{BIZ["phone_e164"]}">{icon("phone", 16)} {BIZ["phone"]}</a>
+      <div class="nav-actions">
+        <a class="social-btn" href="{BIZ["facebook"]}" rel="noopener" aria-label="Blakes Sheds on Facebook">{icon("facebook", 20)}</a>
+        <a class="btn btn-gold btn-sm nav-call" href="tel:{BIZ["phone_e164"]}">{icon("phone", 16)} {BIZ["phone"]}</a>
+      </div>
     </nav>
   </div>
 </header>'''
@@ -210,6 +239,7 @@ def footer():
     <div class="footer-brand">
       <img src="/images/blakes-sheds-logo-480.webp" width="96" height="77" alt="Blakes Sheds logo" loading="lazy">
       <p>{html.escape(BIZ["tagline"])}</p>
+      <a class="social-btn social-btn-labelled" href="{BIZ["facebook"]}" rel="noopener">{icon("facebook", 20)}<span>Follow us on Facebook</span></a>
     </div>
     <div>
       <h2 class="footer-h">Products</h2>
@@ -357,8 +387,6 @@ def build_home():
     <span class="cat-more">View {n} photos {icon("arrow", 16)}</span></div>
   </a>
 </li>'''
-    fb = "".join(f'<li><a href="{largest(f)}" class="g-item" data-lightbox>{picture(f, "(min-width: 900px) 25vw, 50vw")}</a></li>'
-                 for f in home_imgs[4:8])
     body = f'''
 <section class="hero">
   <div class="wrap hero-grid">
@@ -395,8 +423,8 @@ def build_home():
 <section class="section section-tint" aria-labelledby="about-h">
   <div class="wrap about-grid">
     <div class="about-media">
-      <div class="frame">{picture(home_imgs[1], "(min-width: 1000px) 40vw, 100vw")}</div>
-      <div class="frame about-media-2">{picture(home_imgs[2], "(min-width: 1000px) 22vw, 50vw")}</div>
+      <div class="frame">{picture(HOME_ABOUT_1, "(min-width: 1000px) 40vw, 100vw")}</div>
+      <div class="frame about-media-2">{picture(HOME_ABOUT_2, "(min-width: 1000px) 22vw, 50vw")}</div>
     </div>
     <div class="about-copy">
       <h2 id="about-h">About us</h2>
@@ -420,18 +448,35 @@ def build_home():
   </div>
 </section>
 
-<section class="section" aria-labelledby="fb-h">
+<section class="section" aria-labelledby="gallery-home-h">
   <div class="wrap">
     <div class="section-head section-head-row">
-      <div><h2 id="fb-h">Latest from our Facebook</h2>
-      <p>Recent builds and deliveries, as posted on our Facebook page.</p></div>
-      <a href="{BIZ["facebook"]}" class="fb-badge" rel="noopener">{picture(FB_BADGE, "186px", alt="Like us on Facebook")}</a>
+      <div><h2 id="gallery-home-h">From our catalogue</h2>
+      <p>A few of our custom builds. Every one can be made to your size and specification.</p></div>
+      <a class="btn btn-dark" href="/services/">View all products {icon("arrow", 18)}</a>
     </div>
-    <ul class="fb-grid">{fb}</ul>
-    <figure class="wide-photo frame">
-      {picture(home_imgs[8], "(min-width: 600px) 520px, 92vw")}
-      <figcaption>Inside one of our timber garden rooms.</figcaption>
-    </figure>
+    <div class="showcase">
+      <a href="/summer-houses/" class="show-item show-tall frame">
+        {picture(HOME_INTERIOR, "(min-width: 900px) 380px, 92vw")}
+        <span class="show-label">Garden room interiors {icon("arrow", 16)}</span>
+      </a>
+      <a href="/summer-houses/" class="show-item frame">
+        {picture(SHOWCASE[0], "(min-width: 900px) 380px, 92vw")}
+        <span class="show-label">Summer houses {icon("arrow", 16)}</span>
+      </a>
+      <a href="/pigeon-lofts/" class="show-item frame">
+        {picture(SHOWCASE[1], "(min-width: 900px) 380px, 46vw")}
+        <span class="show-label">Pigeon lofts {icon("arrow", 16)}</span>
+      </a>
+      <a href="/play-houses/" class="show-item frame">
+        {picture(SHOWCASE[2], "(min-width: 900px) 380px, 46vw")}
+        <span class="show-label">Play houses {icon("arrow", 16)}</span>
+      </a>
+      <a href="/fencing-and-gates/" class="show-item frame">
+        {picture(SHOWCASE[3], "(min-width: 900px) 380px, 46vw")}
+        <span class="show-label">Fencing and gates {icon("arrow", 16)}</span>
+      </a>
+    </div>
   </div>
 </section>
 

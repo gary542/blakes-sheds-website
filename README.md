@@ -18,7 +18,7 @@ A fast, static replacement for the WordPress site at **https://blakessheds.com**
 | `site.config.json` | **The go-live switch** (`indexable`) and the canonical domain |
 | `src/css/style.css`, `src/js/main.js` | Styles and a small amount of progressive-enhancement JS (menu, photo viewer, contact form). Every page works without JS. |
 | `src/fonts/` | Self-hosted Vast Shadow, Roboto Slab and Roboto (SIL Open Font License), so there are no Google Fonts requests |
-| `src/originals/` | All **141 photos** from the old site at the largest size WordPress held (no WP thumbnails) |
+| `src/originals/` | **136 photos** from the old site at the largest size WordPress held (no WP thumbnails). The 5 social-media images from the old home page were removed on 9 Dec 2026 at Gary's request. |
 | `src/old-site-images.json` | Which old page each photo came from, its original URL and its alt text |
 | `image-map.json` | Old file name → new optimised file |
 | `site/` | **The built website.** Pure static files, committed so it can be deployed as is. |
@@ -100,6 +100,10 @@ Each step needs Gary's yes. Nothing here has been done yet.
 6. **Verify.** Every page returns 200, the old URLs above 301 correctly, and an old image URL redirects.
 7. **Search Console.** Submit `https://blakessheds.com/sitemap.xml`, request indexing of the home page, and keep an eye on Coverage for a couple of weeks.
 8. **Retire WordPress** only after the new site has been live and indexed for a while, and only with the owner's yes. Download a backup first.
+
+## Social-media images
+
+On 9 Dec 2026 Gary asked for all social-media photos to be removed so the site reads like a product catalogue, while keeping social-media *buttons*. Removed: the "Like us on Facebook" badge and the four Facebook post screenshots that the old home page showed. None of the product galleries contained social-media screenshots. They're listed in `SOCIAL_IMAGES` in `build.py`, and the build also deletes any generated copies left in `site/images`. The home page section that held them is now **"From our catalogue"**, a five-photo product grid: the garden-room interior (kept) plus summer house, pigeon loft, playhouse and fencing photos that are already in the galleries. Facebook is still linked with icon buttons in the header (on mobile, inside the menu) and the footer, and with a contact card on the contact page, all pointing to https://www.facebook.com/blakessheds.
 
 ## Content rules followed
 
