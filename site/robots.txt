@@ -1,0 +1,4 @@
+# DEVELOPMENT BUILD - search engines are blocked.
+# At go-live set "indexable": true in site.config.json and rebuild (see README).
+User-agent: *
+Disallow: /

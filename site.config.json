@@ -1,0 +1,5 @@
+{
+  "_comment": "GO-LIVE SWITCH: set \"indexable\" to true, run `python3 build.py`, commit and redeploy. While false, every page gets <meta name=robots content=noindex>, robots.txt disallows everything and .htaccess sends X-Robots-Tag: noindex. See README > Go-live checklist.",
+  "indexable": false,
+  "canonical_origin": "https://blakessheds.com"
+}
