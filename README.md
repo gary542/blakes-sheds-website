@@ -78,11 +78,11 @@ The built site is published to the **`deploy` branch**, which holds just the con
 ```
 
 Then pull the update onto the server: in hPanel go to **Websites → Manage → Advanced → Git** and press **Deploy** on the `deploy` branch, or call the Hostinger API's "Deploy website Git repository" with
-`repository_url: https://github.com/gary542/blakes-sheds-website.git` and `branch: deploy`. `.htaccess` returns 404 for anything under `/.git`.
+`repository_url: https://github.com/gary542/blakes-sheds-website.git` and `branch: deploy`. `.htaccess` blocks anything under `/.git`. **Afterwards, clear the cache** (hPanel → Cache, or the API's `hosting_cache_clear`), because Hostinger's CDN keeps serving the old HTML until you do.
 
 As a manual alternative, zip the **contents** of `site/` (including the hidden `.htaccess`) and extract them into `public_html` with the File manager.
 
-**Development copy:** https://serene-mediumslateblue-termite-08.hostingersite.com. This is a Hostinger temporary domain on the AgentEngines web/cloud hosting account (u918501787), *not* the VPS.
+**Development copy:** https://serene-mediumslateblue-termite-08.hostingersite.com. This is a Hostinger temporary domain on the AgentEngines web/cloud hosting account (u918501787), *not* the VPS. On `*.hostingersite.com` temporary domains, Hostinger serves its own `robots.txt` (Googlebot disallowed), which takes the place of ours. Plain `http://` on the temporary domain returns a 500 at Hostinger's edge, the same on every temporary domain on the account; use `https://`.
 
 ## Go-live checklist
 

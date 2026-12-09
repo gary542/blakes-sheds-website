@@ -7,4 +7,4 @@ git add -A
 git diff --cached --quiet || git commit -m "Rebuild site"
 git subtree split --prefix site -b deploy >/dev/null
 git push origin main deploy
-echo "Pushed. Hostinger: Websites > Manage > Advanced > Git > Deploy (or the API's Deploy website Git repository) to pull the deploy branch."
+echo "Pushed. Now pull it on Hostinger (hPanel > Websites > Manage > Advanced > Git > Deploy, or the API) and then clear the website cache."
