@@ -183,7 +183,7 @@ address{font-style:normal}
 .svc-link{display:grid;grid-template-columns:minmax(220px,380px) 1fr;gap:2rem;align-items:center;padding:1rem;background:var(--paper);border-radius:var(--r-lg);text-decoration:none;box-shadow:var(--shadow);transition:box-shadow .25s var(--ease)}
 .svc-link:hover{box-shadow:var(--shadow-lg)}
 .svc-media{aspect-ratio:4/3}
-.svc-num{font-family:var(--f-display);color:var(--gold-600);font-size:1.4rem}
+.svc-num{font-family:var(--f-display);color:var(--gold-text);font-size:1.4rem}
 .svc-body h2{font-size:clamp(1.4rem,1.1rem + 1vw,1.9rem);margin:.25rem 0 .4rem}
 .svc-body p{color:var(--ink-2)}
 @media (max-width:700px){.svc-link{grid-template-columns:1fr;gap:1rem}.svc-body{padding:0 .5rem .5rem}}

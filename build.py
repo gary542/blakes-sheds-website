@@ -180,7 +180,7 @@ def header(current):
     return f'''<a class="skip" href="#main">Skip to content</a>
 <header class="site-header" data-header>
   <div class="wrap header-inner">
-    <a class="brand" href="/" aria-label="Blakes Sheds and Fencing, home">
+    <a class="brand" href="/">
       <img src="/images/blakes-sheds-logo-480.webp" width="60" height="48" alt="" class="brand-logo">
       <span class="brand-text"><span class="brand-name">Blakes Sheds</span><span class="brand-sub">and Fencing &middot; Dudley</span></span>
     </a>
