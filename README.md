@@ -71,15 +71,18 @@ Old `wp-content/uploads/...` image URLs (including the WordPress `-WxH` and `-sc
 
 ## Deploy (Hostinger, static)
 
-The site is a plain static site. Upload the **contents** of `site/` (including the hidden `.htaccess`) to the website's `public_html`:
+The built site is published to the **`deploy` branch**, which holds just the contents of `site/`. Hostinger clones that branch straight into `public_html`. Never edit `deploy` by hand.
 
 ```bash
-cd site && zip -r ../blakes-sheds_$(date +%Y%m%d_%H%M%S).zip . -x '.DS_Store'
+./publish.sh      # rebuilds, commits main, splits site/ onto `deploy`, pushes both
 ```
 
-Then deploy that zip as a static website in hPanel (Websites → Manage → File manager, upload and extract into `public_html`), or through the Hostinger API's static-site deploy.
+Then pull the update onto the server: in hPanel go to **Websites → Manage → Advanced → Git** and press **Deploy** on the `deploy` branch, or call the Hostinger API's "Deploy website Git repository" with
+`repository_url: https://github.com/gary542/blakes-sheds-website.git` and `branch: deploy`. `.htaccess` returns 404 for anything under `/.git`.
 
-The development copy is on a Hostinger temporary domain on the AgentEngines hosting account (u918501787), *not* the VPS.
+As a manual alternative, zip the **contents** of `site/` (including the hidden `.htaccess`) and extract them into `public_html` with the File manager.
+
+**Development copy:** https://serene-mediumslateblue-termite-08.hostingersite.com. This is a Hostinger temporary domain on the AgentEngines web/cloud hosting account (u918501787), *not* the VPS.
 
 ## Go-live checklist
 

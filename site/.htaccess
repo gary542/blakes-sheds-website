@@ -5,6 +5,8 @@ ErrorDocument 404 /404.html
 
 <IfModule mod_rewrite.c>
 RewriteEngine On
+# Never serve the deploy checkout's git metadata
+RewriteRule (^|/)\.git(/|$) - [R=404,L]
 # Force HTTPS
 RewriteCond %{HTTPS} !=on
 RewriteCond %{HTTP:X-Forwarded-Proto} !https
