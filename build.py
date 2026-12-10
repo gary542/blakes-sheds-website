@@ -304,7 +304,7 @@ def page(path, title, desc, body, og_img, current=None, crumbs=None, extra_ld=No
 <title>{t}</title>
 <meta name="description" content="{d}">
 <meta name="robots" content="{robots}">
-{canon}<meta name="theme-color" content="#2b3b27">
+{canon}<meta name="theme-color" content="#4a5844">
 <link rel="preload" href="/fonts/roboto-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/vast-shadow-400.woff2" as="font" type="font/woff2" crossorigin>
 {preload}<link rel="stylesheet" href="/css/style.css?v={VERSION}">
