@@ -170,8 +170,6 @@ Header always set X-Content-Type-Options "nosniff"
 Header always set Referrer-Policy "strict-origin-when-cross-origin"
 Header always set X-Frame-Options "SAMEORIGIN"
 Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
-# DEVELOPMENT BUILD: remove by setting "indexable": true in site.config.json and rebuilding
-Header always set X-Robots-Tag "noindex, nofollow"
 <FilesMatch "\.(webp|jpe?g|png|svg|ico|woff2)$">
 Header set Cache-Control "public, max-age=31536000, immutable"
 </FilesMatch>
