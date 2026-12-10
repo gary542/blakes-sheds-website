@@ -341,3 +341,9 @@ address{font-style:normal}
 .cta-band::after{content:"";position:absolute;left:0;right:0;bottom:0;height:48px;background:linear-gradient(180deg,rgb(74 88 68 / 0),var(--sage));pointer-events:none}
 .show-label,.wide-photo figcaption{background:rgb(63 76 57 / .78)}
 
+
+/* contact page map */
+.map-frame{position:relative;border-radius:var(--r-lg);overflow:hidden;padding:8px;background:linear-gradient(135deg,var(--sage-mist) 0%,var(--sand) 100%);border:1px solid var(--line);box-shadow:var(--shadow)}
+.map-frame::after{content:"";position:absolute;inset:8px;border:1px solid var(--frame-line);border-radius:var(--r-md);pointer-events:none}
+.map-frame iframe{display:block;width:100%;height:clamp(300px,42vw,480px);border:0;border-radius:var(--r-md);background:var(--cream-2)}
+.map-actions{margin:1.25rem 0 0}
