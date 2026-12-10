@@ -19,6 +19,7 @@ YEAR = datetime.date.today().year
 OLD = json.load(open(os.path.join(SRC, "old-site-images.json")))
 
 # ---------------------------------------------------------------- business facts (all from the current site)
+BIZ_DIRECTIONS = "https://www.google.com/maps/dir/?api=1&amp;destination=Salop+Street+Dudley+DY1+3AY"
 BIZ = {
     "name": "Blakes Sheds and Fencing",
     "legal": "Blakes Sheds and Fencing LTD",
@@ -610,6 +611,18 @@ def build_contact():
       <button class="btn btn-gold btn-block" type="submit">Send {icon("arrow", 18)}</button>
       <p class="form-status" role="status" aria-live="polite" data-form-status></p>
     </form>
+  </div>
+</section>
+<section class="section section-tint map-section" aria-labelledby="map-h">
+  <div class="wrap">
+    <div class="section-head section-head-row">
+      <div><h2 id="map-h">Where to find us</h2>
+      <p>{BIZ["street"]}, {BIZ["town"]}, {BIZ["region"]} {BIZ["postcode"]}</p></div>
+    </div>
+    <div class="map-frame">
+      <iframe src="https://maps.google.com/maps?q=Salop%20Street%20Dudley%20DY1%203AY&amp;t=m&amp;z=15&amp;output=embed&amp;iwloc=near" title="Map showing Blakes Sheds and Fencing on Salop Street, Dudley, West Midlands DY1 3AY" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+    </div>
+    <p class="map-actions"><a class="btn btn-dark" href="{BIZ_DIRECTIONS}" rel="noopener">{icon("pin", 18)} Get directions</a></p>
   </div>
 </section>
 '''
