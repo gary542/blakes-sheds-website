@@ -109,7 +109,7 @@ On 9 Dec 2026 Gary asked for all social-media photos to be removed so the site r
 
 All the wording, contact details and photos come from the current site. The text has been lightly tidied: spelling, sentence case and short intro lines built only from facts on the old site. There are no invented prices, reviews, testimonials, statistics or tracking scripts.
 
-The old Elementor contact form posted to WordPress, so it can't run on a static host. The new form opens the visitor's email app, addressed to `blakesshedsandfencing@yahoo.com` with the message filled in, and the phone number and email are shown next to it. If server-side form delivery is wanted later, it can be added as a small separate step.
+The old Elementor contact form posted to WordPress, so it can't run on a static host. The new form opens the visitor's email app, addressed to `blakesshedsandfencing.info@yahoo.com` with the message filled in, and the phone number and email are shown next to it. If server-side form delivery is wanted later, it can be added as a small separate step.
 
 The old home page embedded a Google Map. It's been replaced with a "Find us" link to Google Maps, so the site makes no third-party requests and sets no cookies.
 

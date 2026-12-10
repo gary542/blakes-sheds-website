@@ -29,7 +29,7 @@ BIZ = {
     "postcode": "DY1 3AY",
     "phone": "01384 456800",
     "phone_e164": "+441384456800",
-    "email": "blakesshedsandfencing@yahoo.com",
+    "email": "blakesshedsandfencing.info@yahoo.com",
     "facebook": "https://www.facebook.com/blakessheds",
     "maps": "https://www.google.com/maps/search/?api=1&query=Salop+Street+Dudley+DY1+3AY",
     "tagline": "We create custom size summer houses, sheds, pigeon boxes and hutches of all sizes that withstand all weathers.",
